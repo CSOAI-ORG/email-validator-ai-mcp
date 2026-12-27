@@ -182,11 +182,7 @@ def check_mx(domain: str, api_key: str = "") -> dict:
         records.sort(key=lambda x: x["priority"])
         return {"domain": domain, "has_mx": True, "records": records, "count": len(records)}
     except ImportError:
-        try:
-            socket.getaddrinfo(domain, 25)
-            return {"domain": domain, "has_mx": True, "records": [], "note": "Basic check only (install dnspython for full MX lookup)", "count": 0}
-        except socket.gaierror:
-            return {"domain": domain, "has_mx": False, "records": [], "count": 0}
+        return {"domain":domain,"has_mx":None,"records":[],"count":0,"error":"MX lookup unavailable without dnspython"}
     except Exception as e:
         return {"domain": domain, "has_mx": False, "records": [], "error": str(e), "count": 0}
 
